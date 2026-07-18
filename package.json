@@ -1,0 +1,12 @@
+{
+  "name": "spenddna-ai",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:web": "npm --prefix web run dev",
+    "dev:api": "python-backend\\.venv\\Scripts\\uvicorn.exe app.main:app --reload --port 8000 --app-dir python-backend",
+    "docker:up": "docker compose -f docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f docker/docker-compose.yml down",
+    "docker:logs": "docker compose -f docker/docker-compose.yml logs -f"
+  }
+}

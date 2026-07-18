@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+web/node_modules/
+python-backend/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+web/.env
+web/.env.local
+python-backend/.env
+*.pem
+
+# Next.js
+web/.next/
+web/out/
+web/build/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+*.log
+.tmp/
+.temp/
+uploads/
+*.pdf
+scripts/paytm_full.txt
+scripts/paytm_inspect.txt
+scripts/paytm_upload_result.json
+scripts/paytm_dashboard.json
+scripts/paytm_insights.json
+scripts/paytm_chat.json
+scripts/paytm_parse_result.json
+
+# Docker volumes
+docker/data/
+
+# Python tooling
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ollama / model caches (local)
+.ollama/

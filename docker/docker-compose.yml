@@ -1,0 +1,62 @@
+# Local infrastructure for SpendDNA AI
+# Usage (from repo root):
+#   docker compose -f docker/docker-compose.yml up -d
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: spenddna-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: spenddna
+      POSTGRES_PASSWORD: spenddna_local
+      POSTGRES_DB: spenddna
+    ports:
+      - "5432:5432"
+    volumes:
+      - spenddna_pg_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spenddna -d spenddna"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: spenddna-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - spenddna_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # S3-compatible storage for local PDF uploads (swap to real AWS S3 in prod)
+  minio:
+    image: minio/minio:latest
+    container_name: spenddna-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: spenddna
+      MINIO_ROOT_PASSWORD: spenddna_local_minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - spenddna_minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  spenddna_pg_data:
+  spenddna_redis_data:
+  spenddna_minio_data:
