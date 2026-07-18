@@ -32,6 +32,8 @@ Thumbs.db
 .tmp/
 .temp/
 uploads/
+!web/app/api/uploads/
+python-backend/uploads/
 *.pdf
 scripts/paytm_full.txt
 scripts/paytm_inspect.txt
