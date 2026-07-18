@@ -46,6 +46,11 @@ function formatInr(value: number) {
   return `₹${value.toLocaleString("en-IN")}`;
 }
 
+function tooltipInr(value: unknown) {
+  const num = typeof value === "number" ? value : Number(value);
+  return formatInr(Number.isFinite(num) ? num : 0);
+}
+
 export function DashboardCharts({
   categoryBreakdown,
   monthlyTrends,
@@ -84,13 +89,13 @@ export function DashboardCharts({
                 cx="50%"
                 cy="50%"
                 outerRadius={90}
-                label={({ category }) => category}
+                label={({ name }) => String(name ?? "")}
               >
                 {categoryBreakdown.map((_, index) => (
                   <Cell key={index} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip formatter={(v: number) => formatInr(v)} />
+              <Tooltip formatter={tooltipInr} />
             </PieChart>
           </ResponsiveContainer>
         </CardContent>
@@ -107,7 +112,7 @@ export function DashboardCharts({
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" />
               <YAxis tickFormatter={(v) => `₹${v / 1000}k`} />
-              <Tooltip formatter={(v: number) => formatInr(v)} />
+              <Tooltip formatter={tooltipInr} />
               <Bar dataKey="value" fill="#6366f1" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -126,7 +131,7 @@ export function DashboardCharts({
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="month" />
                 <YAxis tickFormatter={(v) => `₹${v / 1000}k`} />
-                <Tooltip formatter={(v: number) => formatInr(v)} />
+                <Tooltip formatter={tooltipInr} />
                 <Legend />
                 <Line type="monotone" dataKey="spend" stroke="#ef4444" strokeWidth={2} />
                 <Line type="monotone" dataKey="income" stroke="#22c55e" strokeWidth={2} />
@@ -147,7 +152,7 @@ export function DashboardCharts({
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis type="number" tickFormatter={(v) => `₹${v / 1000}k`} />
                 <YAxis type="category" dataKey="merchant" width={100} />
-                <Tooltip formatter={(v: number) => formatInr(v)} />
+                <Tooltip formatter={tooltipInr} />
                 <Bar dataKey="amount" fill="#06b6d4" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
